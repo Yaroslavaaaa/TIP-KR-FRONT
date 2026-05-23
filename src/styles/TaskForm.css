@@ -1,0 +1,313 @@
+/* ===== MODAL ===== */
+
+.task-modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(15, 23, 42, 0.4);
+
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+
+  padding: 1rem;
+}
+
+.task-modal {
+  width: 100%;
+  max-width: 720px;
+
+  max-height: 90vh;
+  overflow-y: auto;
+
+  background: white;
+
+  border-radius: 32px;
+
+  padding: 2rem;
+
+  border: 1px solid #e2e8f0;
+
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.18);
+}
+
+/* ===== HEADER ===== */
+
+.task-modal-title {
+  margin: 0 0 2rem 0;
+
+  font-size: 2rem;
+  font-weight: 800;
+
+  color: #0f172a;
+
+  line-height: 1.1;
+}
+
+/* ===== FORM ===== */
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.4rem;
+}
+
+.task-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== LABELS ===== */
+
+.task-label {
+  display: block;
+
+  margin-bottom: 0.55rem;
+
+  color: #334155;
+
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* ===== INPUTS ===== */
+
+.task-input,
+.task-textarea {
+  width: 100%;
+
+  padding: 0.95rem 1rem;
+
+  border-radius: 16px;
+
+  border: 1px solid #dbe4f0;
+
+  background: #f8fafc;
+
+  color: #0f172a;
+
+  font-size: 0.95rem;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.task-input::placeholder,
+.task-textarea::placeholder {
+  color: #94a3b8;
+}
+
+.task-input:focus,
+.task-textarea:focus {
+  outline: none;
+
+  background: white;
+
+  border-color: #818cf8;
+
+  box-shadow:
+    0 0 0 4px rgba(129, 140, 248, 0.12);
+}
+
+/* ===== TEXTAREA ===== */
+
+.task-textarea {
+  resize: vertical;
+
+  min-height: 120px;
+}
+
+/* ===== SELECT ===== */
+
+select.task-input {
+  cursor: pointer;
+}
+
+/* ===== WARNING TEXT ===== */
+
+.task-warning-text {
+  margin-top: 0.6rem;
+
+  color: #d97706;
+
+  font-size: 0.85rem;
+
+  line-height: 1.4;
+}
+
+/* ===== ACTIONS ===== */
+
+.task-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 1rem;
+
+  margin-top: 0.5rem;
+}
+
+/* ===== BUTTONS ===== */
+
+.task-cancel-btn,
+.task-submit-btn {
+  border: none;
+
+  padding: 0.95rem 1.5rem;
+
+  border-radius: 16px;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* cancel */
+
+.task-cancel-btn {
+  background: #f1f5f9;
+
+  color: #475569;
+}
+
+.task-cancel-btn:hover {
+  background: #e2e8f0;
+
+  transform: translateY(-1px);
+}
+
+/* submit */
+
+.task-submit-btn {
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #4f46e5
+  );
+
+  color: white;
+
+  box-shadow:
+    0 10px 24px rgba(79, 70, 229, 0.25);
+}
+
+.task-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 16px 32px rgba(79, 70, 229, 0.32);
+}
+
+.task-submit-btn:disabled {
+  opacity: 0.7;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+/* ===== SCROLLBAR ===== */
+
+.task-modal::-webkit-scrollbar {
+  width: 10px;
+}
+
+.task-modal::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+
+  border-radius: 999px;
+}
+
+.task-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+  .task-modal {
+    padding: 1.4rem;
+
+    border-radius: 24px;
+  }
+
+  .task-modal-title {
+    font-size: 1.55rem;
+  }
+
+  .task-form-actions {
+    flex-direction: column-reverse;
+
+    align-items: stretch;
+  }
+
+  .task-cancel-btn,
+  .task-submit-btn {
+    width: 100%;
+  }
+}
+
+
+/* ===== CLOSE BUTTON ===== */
+
+.task-modal {
+  position: relative; /* важно для позиционирования крестика */
+}
+
+.task-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  width: 46px;
+  height: 46px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #f8fafc;
+
+  color: #64748b;
+
+  font-size: 1.1rem;
+  font-weight: 700;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.task-modal-close:hover {
+  background: #eef2ff;
+
+  color: #4f46e5;
+
+  transform: scale(1.05);
+
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.15);
+}

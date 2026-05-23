@@ -1,0 +1,351 @@
+/* LoginPage.css */
+
+/* ===== Google Font Import ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ===== Root Variables ===== */
+:root {
+  --bg-primary: #0f172a;
+  --bg-secondary: #111827;
+  --card-bg: rgba(255, 255, 255, 0.08);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-light: rgba(99, 102, 241, 0.15);
+
+  --border: rgba(255, 255, 255, 0.12);
+
+  --success: #10b981;
+  --danger: #ef4444;
+
+  --shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+
+  --radius: 24px;
+
+  --transition: all 0.25s ease;
+}
+
+/* ===== Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background:
+    radial-gradient(circle at top left, #312e81 0%, transparent 35%),
+    radial-gradient(circle at bottom right, #1e3a8a 0%, transparent 35%),
+    linear-gradient(135deg, #020617 0%, #0f172a 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ===== Main Auth Layout ===== */
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.bg-gray-50 {
+  background: transparent !important;
+}
+
+.max-w-md {
+  max-width: 460px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.space-y-8 > * + * {
+  margin-top: 2rem;
+}
+
+.space-y-6 > * + * {
+  margin-top: 1.5rem;
+}
+
+.space-y-4 > * + * {
+  margin-top: 1rem;
+}
+
+/* ===== Auth Card ===== */
+.p-8 {
+  padding: 2.5rem;
+}
+
+.auth-page .bg-white {
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.rounded-lg {
+  border-radius: var(--radius);
+}
+
+.shadow {
+  box-shadow: var(--shadow);
+}
+
+.border {
+  border: 1px solid var(--border);
+}
+
+/* ===== Typography ===== */
+.text-center {
+  text-align: center;
+}
+
+.text-3xl {
+  font-size: 2rem;
+  line-height: 2.4rem;
+}
+
+.font-bold,
+.font-extrabold {
+  font-weight: 700;
+}
+
+.auth-page .text-gray-900 {
+  color: var(--text-primary) !important;
+}
+
+.auth-page .text-gray-600,
+.auth-page .text-gray-700 {
+  color: var(--text-secondary) !important;
+}
+
+.text-sm {
+  font-size: 0.92rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-6 {
+  margin-top: 1.5rem;
+}
+
+.mt-8 {
+  margin-top: 2rem;
+}
+
+/* ===== Labels ===== */
+label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ===== Inputs ===== */
+.auth-page input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-size: 0.96rem;
+  transition: var(--transition);
+  outline: none;
+}
+
+.auth-page input::placeholder {
+  color: #64748b;
+}
+
+.auth-page input:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.auth-page input:focus {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 0 4px var(--accent-light),
+    0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+/* ===== Button ===== */
+.auth-page button {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    #7c3aed 100%
+  );
+
+  color: white;
+  font-size: 0.96rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: var(--transition);
+
+  box-shadow:
+    0 10px 25px rgba(99, 102, 241, 0.35);
+}
+
+.auth-page button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    135deg,
+    var(--accent-hover) 0%,
+    #6d28d9 100%
+  );
+
+  box-shadow:
+    0 14px 35px rgba(99, 102, 241, 0.45);
+}
+
+.auth-page button:active {
+  transform: scale(0.98);
+}
+
+.auth-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Links ===== */
+.auth-page a {
+  color: #818cf8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.auth-page a:hover {
+  color: #a5b4fc;
+}
+
+/* ===== Auth Header ===== */
+.auth-logo {
+  width: 68px;
+  height: 68px;
+
+  margin: 0 auto 1.5rem;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow:
+    0 10px 30px rgba(99, 102, 241, 0.35);
+
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* ===== Optional Deadline Accent Line ===== */
+.auth-card::before {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: linear-gradient(
+    90deg,
+    #6366f1,
+    #8b5cf6,
+    #06b6d4
+  );
+
+  border-radius: 24px 24px 0 0;
+}
+
+/* ===== Register Page Support ===== */
+.py-12 {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.sm\:px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.lg\:px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .p-8 {
+    padding: 2rem 1.4rem;
+  }
+
+  .text-3xl {
+    font-size: 1.7rem;
+  }
+
+  .rounded-lg {
+    border-radius: 20px;
+  }
+
+  input,
+  button {
+    border-radius: 14px;
+  }
+}
+
+/* ===== Smooth Appearance ===== */
+.max-w-md {
+  animation: authFade 0.6s ease;
+}
+
+@keyframes authFade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

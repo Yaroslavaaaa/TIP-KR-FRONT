@@ -1,0 +1,304 @@
+.tasklist {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ===== TOOLBAR ===== */
+
+.tasklist-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  padding: 1rem;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 24px;
+}
+
+/* ===== FILTER CHIPS ===== */
+
+.tasklist-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tasklist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.55rem 0.9rem;
+
+  border-radius: 999px;
+
+  border: 1px solid #e2e8f0;
+
+  background: white;
+
+  color: #475569;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.tasklist-chip:hover {
+  transform: translateY(-1px);
+  border-color: #cbd5e1;
+}
+
+.tasklist-chip span {
+  background: #e2e8f0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.tasklist-chip.active {
+  background: #4f46e5;
+  color: white;
+  border-color: transparent;
+}
+
+.tasklist-chip.active span {
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
+
+.tasklist-chip.danger {
+  border-color: #fecaca;
+  color: #ef4444;
+}
+
+/* ===== CONTROLS ===== */
+
+.tasklist-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tasklist-select {
+  padding: 0.6rem 0.9rem;
+
+  border-radius: 14px;
+
+  border: 1px solid #e2e8f0;
+
+  background: white;
+
+  font-weight: 600;
+
+  color: #0f172a;
+
+  outline: none;
+}
+
+.tasklist-create-btn {
+  padding: 0.6rem 1rem;
+
+  border-radius: 14px;
+
+  border: none;
+
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #8b5cf6
+  );
+
+  color: white;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.tasklist-create-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== CONTENT ===== */
+
+.tasklist-content {
+  min-height: 120px;
+}
+
+.tasklist-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* ===== EMPTY ===== */
+
+.tasklist-empty {
+  padding: 2rem;
+
+  text-align: center;
+
+  color: #64748b;
+
+  background: #f8fafc;
+
+  border: 1px dashed #cbd5e1;
+
+  border-radius: 24px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+  .tasklist-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tasklist-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+}
+
+
+
+/* ===== TASK CARD ===== */
+
+.taskcard {
+  background: white;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 22px;
+
+  padding: 1.25rem;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.75rem;
+}
+
+.taskcard:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 18px 40px rgba(15,23,42,0.08);
+
+  border-color: #cbd5e1;
+}
+
+/* ===== HEADER ===== */
+
+.taskcard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 1rem;
+}
+
+.taskcard-title {
+  font-size: 1rem;
+  font-weight: 800;
+
+  color: #0f172a;
+
+  line-height: 1.3;
+}
+
+/* ===== DESCRIPTION ===== */
+
+.taskcard-description {
+  font-size: 0.9rem;
+
+  color: #64748b;
+
+  line-height: 1.5;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+/* ===== BADGES ===== */
+
+.taskcard-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ===== FOOTER ===== */
+
+.taskcard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 0.85rem;
+
+  color: #64748b;
+
+  border-top: 1px solid #f1f5f9;
+
+  padding-top: 0.75rem;
+}
+
+/* ===== DEADLINE STATES ===== */
+
+.taskcard-deadline {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  font-weight: 600;
+}
+
+.taskcard-deadline-neutral {
+  color: #64748b;
+}
+
+.taskcard-deadline-warning {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+.taskcard-deadline-danger {
+  color: #ef4444;
+  font-weight: 800;
+}
+
+/* ===== ASSIGNEE ===== */
+
+.taskcard-assignee {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  color: #475569;
+
+  font-weight: 600;
+}
